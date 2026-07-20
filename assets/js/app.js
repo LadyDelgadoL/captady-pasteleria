@@ -19,6 +19,8 @@ let carrito = [];
 
 // CARGAR PRODUCTOS
 cargarProductos();
+cargarCarrito();
+
 buscador.addEventListener("input", buscarProductos);
 
 // FILTRAR POR CATEGORÍA
@@ -194,6 +196,7 @@ function agregarAlCarrito(id) {
     }
 
     actualizarContador();
+    guardarCarrito();
     console.log(carrito);
 
 }
@@ -205,4 +208,21 @@ function actualizarContador() {
     });
 
     contadorCarrito.textContent = total;
+}
+
+//GUARDAR CARRITO EN LOCALSTORAGE
+function guardarCarrito(){
+    localStorage.setItem(
+        "carrito",
+        JSON.stringify(carrito)
+    );
+
+}
+
+function cargarCarrito(){
+    const datos = localStorage.getItem("carrito");
+    if(datos){
+        carrito = JSON.parse(datos);
+        actualizarContador();
+    }
 }
