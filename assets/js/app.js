@@ -12,7 +12,10 @@ const cerrarModal = document.getElementById("cerrar-modal");
 const contenedor = document.getElementById("contenedor-productos");
 const buscador = document.getElementById("buscador");
 const botonesFiltro = document.querySelectorAll(".filtro");
+const contadorCarrito = document.getElementById("contador-carrito");
+
 let productos = [];
+let carrito = [];
 
 // CARGAR PRODUCTOS
 cargarProductos();
@@ -20,7 +23,7 @@ buscador.addEventListener("input", buscarProductos);
 
 // FILTRAR POR CATEGORÍA
 botonesFiltro.forEach(boton => {
-    boton.addEventListener("click", ()=>{
+    boton.addEventListener("click", () => {
         // Quita la clase activo de todos los botones
         botonesFiltro.forEach(btn => {
             btn.classList.remove("activo");
@@ -35,7 +38,7 @@ botonesFiltro.forEach(boton => {
 });
 
 // CARGAR PRODUCTOS DESDE JSON
-function cargarProductos(){
+function cargarProductos() {
     fetch("data/productos.json")
         .then(response => response.json())
         .then(data => {
@@ -53,7 +56,7 @@ function cargarProductos(){
 
 
 // MOSTRAR PRODUCTOS
-function mostrarProductos(productos){
+function mostrarProductos(productos) {
     let tarjetas = "";
     productos.forEach(producto => {
         tarjetas += crearCard(producto);
@@ -66,7 +69,7 @@ function mostrarProductos(productos){
 
 
 // CREAR TARJETA
-function crearCard(producto){
+function crearCard(producto) {
     return `
         <div class="card">
             <img src="${producto.imagen}" 
@@ -84,8 +87,13 @@ function crearCard(producto){
             <button 
                 class="btn-card"
                 data-id="${producto.id}">
-
                 Ver detalles
+            </button>
+
+            <button
+                class="btn-carrito"
+                data-id="${producto.id}">
+                Agregar al carrito
             </button>
         </div>
     `;
@@ -93,12 +101,14 @@ function crearCard(producto){
 
 
 // EVENTOS DE BOTONES
-function agregarEventos(){
+function agregarEventos() {
     const botones = document.querySelectorAll(".btn-card");
+    const botonesCarrito = document.querySelectorAll(".btn-carrito");
+
     botones.forEach(boton => {
         boton.addEventListener(
             "click",
-            ()=>{
+            () => {
                 const id = Number(
                     boton.dataset.id
                 );
@@ -113,10 +123,17 @@ function agregarEventos(){
 
     });
 
+    botonesCarrito.forEach(boton => {
+        boton.addEventListener("click", () => {
+            const id = Number(boton.dataset.id);
+            agregarAlCarrito(id);
+        });
+    });
+
 }
 
 // ABRIR MODAL
-function abrirModal(producto){
+function abrirModal(producto) {
     modalNombre.textContent = producto.nombre;
     modalDescripcion.textContent =
         producto.descripcion;
@@ -130,13 +147,13 @@ function abrirModal(producto){
 // CERRAR MODAL
 cerrarModal.addEventListener(
     "click",
-    ()=>{
+    () => {
         modal.classList.add("oculto");
     }
 );
 
 // BUSCADOR
-function buscarProductos(){
+function buscarProductos() {
     const texto = buscador.value.toLowerCase();
     const resultados = productos.filter(producto =>
         producto.nombre.toLowerCase().includes(texto)
@@ -145,8 +162,8 @@ function buscarProductos(){
 }
 
 // FILTRAR POR CATEGORÍA
-function filtrarCategoria(categoria){
-    if(categoria === "Todos"){
+function filtrarCategoria(categoria) {
+    if (categoria === "Todos") {
         mostrarProductos(productos);
         return;
     }
@@ -155,4 +172,37 @@ function filtrarCategoria(categoria){
         producto.categoria === categoria
     );
     mostrarProductos(resultado);
+}
+
+//AGREGAR AL CARRITO
+function agregarAlCarrito(id) {
+    const existente = carrito.find(
+        producto => producto.id === id
+    );
+
+    if (existente) {
+        existente.cantidad++;
+    } else {
+        const producto = productos.find(
+            p => p.id === id
+        );
+
+        carrito.push({
+            ...producto,
+            cantidad: 1
+        });
+    }
+
+    actualizarContador();
+    console.log(carrito);
+
+}
+
+function actualizarContador() {
+    let total = 0;
+    carrito.forEach(producto => {
+        total += producto.cantidad;
+    });
+
+    contadorCarrito.textContent = total;
 }
