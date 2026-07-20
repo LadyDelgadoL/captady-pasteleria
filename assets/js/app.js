@@ -10,10 +10,12 @@ const cerrarModal = document.getElementById("cerrar-modal");
 
 // VARIABLES PRODUCTOS
 const contenedor = document.getElementById("contenedor-productos");
+const buscador = document.getElementById("buscador");
 let productos = [];
 
 // CARGAR PRODUCTOS
 cargarProductos();
+buscador.addEventListener("input", buscarProductos);
 
 function cargarProductos(){
     fetch("data/productos.json")
@@ -114,3 +116,12 @@ cerrarModal.addEventListener(
         modal.classList.add("oculto");
     }
 );
+
+// BUSCADOR
+function buscarProductos(){
+    const texto = buscador.value.toLowerCase();
+    const resultados = productos.filter(producto =>
+        producto.nombre.toLowerCase().includes(texto)
+    );
+    mostrarProductos(resultados);
+}
