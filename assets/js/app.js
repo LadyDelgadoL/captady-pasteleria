@@ -232,10 +232,10 @@ function cargarCarrito(){
 
 // ABRIR PANEL DEL CARRITO
 iconoCarrito.addEventListener("click", () => {
-    panelCarrito.classList.remove("oculto");
+    panelCarrito.classList.add("activo");
 });
 
 // CERRAR PANEL DEL CARRITO
 cerrarPanel.addEventListener("click", () => {
-    panelCarrito.classList.add("oculto");
+    panelCarrito.classList.remove("activo");
 });

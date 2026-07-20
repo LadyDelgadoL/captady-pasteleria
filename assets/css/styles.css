@@ -338,6 +338,8 @@ main{
     display:flex;
     flex-direction:column;
     z-index:2500;
+    transform:translateX(100%);
+    transition:.3s ease;
 }
 
 .panel-header{
@@ -360,6 +362,10 @@ main{
 .panel-footer{
     border-top:1px solid #ddd;
     padding-top:20px;
+}
+
+.panel-carrito.activo{
+    transform:translateX(0);
 }
 
 .oculto{
