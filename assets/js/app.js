@@ -8,11 +8,14 @@ const modalImagen = document.getElementById("modal-imagen");
 const cerrarModal = document.getElementById("cerrar-modal");
 
 
-// VARIABLES PRODUCTOS
+// VARIABLES
 const contenedor = document.getElementById("contenedor-productos");
 const buscador = document.getElementById("buscador");
 const botonesFiltro = document.querySelectorAll(".filtro");
 const contadorCarrito = document.getElementById("contador-carrito");
+const panelCarrito = document.getElementById("panel-carrito");
+const cerrarPanel = document.getElementById("cerrar-panel");
+const iconoCarrito = document.querySelector(".carrito-icono");
 
 let productos = [];
 let carrito = [];
@@ -226,3 +229,13 @@ function cargarCarrito(){
         actualizarContador();
     }
 }
+
+// ABRIR PANEL DEL CARRITO
+iconoCarrito.addEventListener("click", () => {
+    panelCarrito.classList.remove("oculto");
+});
+
+// CERRAR PANEL DEL CARRITO
+cerrarPanel.addEventListener("click", () => {
+    panelCarrito.classList.add("oculto");
+});

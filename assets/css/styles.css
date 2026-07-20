@@ -28,6 +28,7 @@ header{
     left:0;
     width:100%;
     box-shadow:0 5px 20px rgba(0,0,0,.08);
+    z-index:1000;
 }
 
 nav ul{
@@ -132,6 +133,7 @@ main{
     justify-content:center;
     align-items:center;
     font-size:.8rem;
+    transition:.3s;
 }
 
 /*BOTÓN CARRITO*/
@@ -216,6 +218,7 @@ main{
     border-radius:10px;
     cursor:pointer;
     font-weight:600;
+    transition:.3s;
 }
 
 .btn-card:hover{
@@ -233,6 +236,7 @@ main{
     display:flex;
     justify-content:center;
     align-items:center;
+    z-index:2000;
 }
 
 .modal-content{
@@ -240,12 +244,9 @@ main{
     background:white;
     padding:30px;
     border-radius:15px;
-    width:400px;
+    width:90%;
+    max-width:400px;
     text-align:center;
-}
-
-.oculto{
-    display:none;
 }
 
 .modal-content img{
@@ -312,6 +313,7 @@ main{
     border-radius:20px;
     cursor:pointer;
     font-weight:600;
+    transition:.3s;
 }
 
 
@@ -320,4 +322,46 @@ main{
 .filtro.activo{
     background:var(--color-cafe);
     color:white;
+}
+
+/*CARRITO PANEL*/
+.panel-carrito{
+    position:fixed;
+    top:0;
+    right:0;
+    width:380px;
+    max-width:100%;
+    height:100vh;
+    background:white;
+    box-shadow:-5px 0 20px rgba(0,0,0,.15);
+    padding:25px;
+    display:flex;
+    flex-direction:column;
+    z-index:2500;
+}
+
+.panel-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+#cerrar-panel{
+    font-size:30px;
+    cursor:pointer;
+}
+
+#lista-carrito{
+    flex:1;
+    overflow-y:auto;
+}
+
+.panel-footer{
+    border-top:1px solid #ddd;
+    padding-top:20px;
+}
+
+.oculto{
+    display:none;
 }
