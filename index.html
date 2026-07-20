@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CAPTADY</title>
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <h1 class="logo">Captady</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#">Asistente IA</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Captady</h1>
+                <p>
+                    Tortas y cupcakes para convertir cada celebración
+                    en un momento inolvidable.
+                </p>
+
+                <a href="#catalogo" class="btn">
+                    Explorar catálogo
+                </a>
+            </div>
+
+            <div class="hero-image">
+                <img src="assets/images/torta_hero.jfif" alt="Torta artesanal de Captady">
+            </div>
+        </section>
+
+        <section id="catalogo">
+            <h2>Nuestro Catálogo</h2>
+            <div id="contenedor-productos">
+
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal oculto">
+        <div class="modal-content">
+            <button id="cerrar-modal">
+                ✕
+            </button>
+
+            <img id="modal-imagen" src="" alt="">
+            <h2 id="modal-nombre"></h2>
+            <p id="modal-descripcion"></p>
+            <h3 id="modal-precio"></h3>
+
+            <button class="btn" id="btn-ia">
+                Preguntar a la IA
+            </button>
+        </div>
+    </div>
+
+    <footer>
+
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+
+
+</body>
+
+
+</html>

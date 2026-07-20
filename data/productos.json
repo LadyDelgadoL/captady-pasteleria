@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "nombre": "Torta de Chocolate",
+        "descripcion": "Bizcocho de chocolate con relleno de ganache.",
+        "precio": 25,
+        "imagen": "assets/images/chocolate.jpg"
+    },
+    {
+        "id": 2,
+        "nombre": "Cupcakes",
+        "descripcion": "Caja de seis cupcakes decorados.",
+        "precio": 15,
+        "imagen": "assets/images/cupcakes.jpg"
+    },
+    {
+        "id": 3,
+        "nombre": "Torta de Bodas",
+        "descripcion": "Diseño personalizado para bodas.",
+        "precio": 90,
+        "imagen": "assets/images/boda.jpg"
+    }
+]
