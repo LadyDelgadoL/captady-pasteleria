@@ -11,12 +11,30 @@ const cerrarModal = document.getElementById("cerrar-modal");
 // VARIABLES PRODUCTOS
 const contenedor = document.getElementById("contenedor-productos");
 const buscador = document.getElementById("buscador");
+const botonesFiltro = document.querySelectorAll(".filtro");
 let productos = [];
 
 // CARGAR PRODUCTOS
 cargarProductos();
 buscador.addEventListener("input", buscarProductos);
 
+// FILTRAR POR CATEGORÍA
+botonesFiltro.forEach(boton => {
+    boton.addEventListener("click", ()=>{
+        // Quita la clase activo de todos los botones
+        botonesFiltro.forEach(btn => {
+            btn.classList.remove("activo");
+        });
+
+        // Agrega la clase activo al botón presionado
+        boton.classList.add("activo");
+        const categoria = boton.dataset.categoria;
+
+        filtrarCategoria(categoria);
+    });
+});
+
+// CARGAR PRODUCTOS DESDE JSON
 function cargarProductos(){
     fetch("data/productos.json")
         .then(response => response.json())
@@ -124,4 +142,17 @@ function buscarProductos(){
         producto.nombre.toLowerCase().includes(texto)
     );
     mostrarProductos(resultados);
+}
+
+// FILTRAR POR CATEGORÍA
+function filtrarCategoria(categoria){
+    if(categoria === "Todos"){
+        mostrarProductos(productos);
+        return;
+    }
+
+    const resultado = productos.filter(producto =>
+        producto.categoria === categoria
+    );
+    mostrarProductos(resultado);
 }

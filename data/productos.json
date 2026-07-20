@@ -18,7 +18,8 @@
     {
         "id": 3,
         "nombre": "Torta de Bodas",
-        "categoria": "Bodas",
+        "categoria": "Tortas",
+        "ocasion": "Bodas",
         "descripcion": "Diseño personalizado para bodas.",
         "precio": 90,
         "imagen": "assets/images/boda.jpg"

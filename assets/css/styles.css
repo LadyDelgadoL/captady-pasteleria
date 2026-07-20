@@ -255,3 +255,30 @@ main{
     border:1px solid #ddd;
     font-size:1rem;
 }
+
+/*FILTROS*/
+.filtros{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-bottom:40px;
+}
+
+
+.filtro{
+    background:white;
+    border:2px solid var(--color-cafe);
+    color:var(--color-cafe);
+    padding:10px 25px;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+
+
+.filtro:hover,
+.filtro.activo{
+    background:var(--color-cafe);
+    color:white;
+}
