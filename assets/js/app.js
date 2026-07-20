@@ -16,6 +16,8 @@ const contadorCarrito = document.getElementById("contador-carrito");
 const panelCarrito = document.getElementById("panel-carrito");
 const cerrarPanel = document.getElementById("cerrar-panel");
 const iconoCarrito = document.querySelector(".carrito-icono");
+const listaCarrito = document.getElementById("lista-carrito");
+const totalCarrito = document.getElementById("total-carrito");
 
 let productos = [];
 let carrito = [];
@@ -199,6 +201,7 @@ function agregarAlCarrito(id) {
     }
 
     actualizarContador();
+    mostrarCarrito();
     guardarCarrito();
     console.log(carrito);
 
@@ -211,6 +214,58 @@ function actualizarContador() {
     });
 
     contadorCarrito.textContent = total;
+}
+
+//MSOTRAR CARRITO
+function mostrarCarrito() {
+    let html = "";
+    let total = 0;
+
+    carrito.forEach(producto => {
+        total += producto.precio * producto.cantidad;
+        html += `
+        <div class="item-carrito">
+            <img src="${producto.imagen}" alt="${producto.nombre}">
+
+            <div class="info-carrito">
+                <h4>${producto.nombre}</h4>
+                <p>$${producto.precio}</p>
+
+                <div class="controles-carrito">
+                    <button class="menos" data-id="${producto.id}">
+                        -
+                    </button>
+
+                    <span>${producto.cantidad}</span>
+
+                    <button class="mas" data-id="${producto.id}">
+                        +
+                    </button>
+
+                    <button class="eliminar" data-id="${producto.id}">
+                        🗑
+                    </button>
+                </div>
+            </div>
+        </div>
+        `;
+    });
+
+    listaCarrito.innerHTML = html;
+    totalCarrito.textContent = total;
+
+    agregarEventosCarrito();
+
+}
+
+//agregarEVENTOS CARRITO
+function agregarEventosCarrito(){
+    document.querySelectorAll(".mas").forEach(boton=>{
+        boton.addEventListener("click",()=>{
+            const id = Number(boton.dataset.id);
+            agregarAlCarrito(id);
+        });
+    });
 }
 
 //GUARDAR CARRITO EN LOCALSTORAGE
@@ -227,6 +282,7 @@ function cargarCarrito(){
     if(datos){
         carrito = JSON.parse(datos);
         actualizarContador();
+        mostrarCarrito();
     }
 }
 

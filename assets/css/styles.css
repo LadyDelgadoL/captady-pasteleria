@@ -368,6 +368,35 @@ main{
     transform:translateX(0);
 }
 
+.item-carrito{
+    display:flex;
+    gap:15px;
+    margin-bottom:20px;
+    align-items:center;
+}
+
+.item-carrito img{
+    width:70px;
+    height:70px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.info-carrito{
+    flex:1;
+}
+
+.info-carrito h4{
+    color:var(--color-cafe);
+    margin-bottom:5px;
+}
+
+.info-carrito p{
+    font-size:.9rem;
+}
+
+
+/*oculto*/
 .oculto{
     display:none;
 }
