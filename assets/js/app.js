@@ -207,6 +207,24 @@ function agregarAlCarrito(id) {
 
 }
 
+//DISMINUIR CANTIDAD DE PRODUCTOS EN EL CARRITO
+function disminuirCantidad(id){
+    const producto = carrito.find(p => p.id === id);
+
+    if(!producto) return;
+    producto.cantidad--;
+
+    if(producto.cantidad <= 0){
+        carrito = carrito.filter(p => p.id !== id);
+    }
+
+    actualizarContador();
+    mostrarCarrito();
+    guardarCarrito();
+
+}
+
+//CONTAR CANTIDAD DE PRODUCTOS EN EL CARRITO
 function actualizarContador() {
     let total = 0;
     carrito.forEach(producto => {
@@ -260,11 +278,21 @@ function mostrarCarrito() {
 
 //agregarEVENTOS CARRITO
 function agregarEventosCarrito(){
+    // BOTÓN +
     document.querySelectorAll(".mas").forEach(boton=>{
         boton.addEventListener("click",()=>{
             const id = Number(boton.dataset.id);
             agregarAlCarrito(id);
         });
+    });
+
+    // BOTÓN -
+    document.querySelectorAll(".menos").forEach(boton=>{
+        boton.addEventListener("click",()=>{
+            const id = Number(boton.dataset.id);
+            disminuirCantidad(id);
+        });
+
     });
 }
 
@@ -274,7 +302,6 @@ function guardarCarrito(){
         "carrito",
         JSON.stringify(carrito)
     );
-
 }
 
 function cargarCarrito(){
