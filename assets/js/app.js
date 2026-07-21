@@ -6,7 +6,8 @@ const modalDescripcion = document.getElementById("modal-descripcion");
 const modalPrecio = document.getElementById("modal-precio");
 const modalImagen = document.getElementById("modal-imagen");
 const cerrarModal = document.getElementById("cerrar-modal");
-
+const btnIA = document.getElementById("btn-ia");
+const respuestaIA = document.getElementById("respuesta-ia");
 
 // VARIABLES
 const contenedor = document.getElementById("contenedor-productos");
@@ -21,6 +22,7 @@ const totalCarrito = document.getElementById("total-carrito");
 
 let productos = [];
 let carrito = [];
+let productoActual = null;
 
 // CARGAR PRODUCTOS
 cargarProductos();
@@ -141,13 +143,16 @@ function agregarEventos() {
 
 // ABRIR MODAL
 function abrirModal(producto) {
+    productoActual = producto;
+
     modalNombre.textContent = producto.nombre;
-    modalDescripcion.textContent =
-        producto.descripcion;
-    modalPrecio.textContent =
-        "$" + producto.precio;
-    modalImagen.src =
-        producto.imagen;
+    modalDescripcion.textContent = producto.descripcion;
+    modalPrecio.textContent = "$" + producto.precio;
+    modalImagen.src = producto.imagen;
+
+     // Limpiar respuesta anterior de la IA
+    respuestaIA.textContent = "";
+
     modal.classList.remove("oculto");
 }
 
@@ -158,6 +163,21 @@ cerrarModal.addEventListener(
         modal.classList.add("oculto");
     }
 );
+
+// BOTÓN DE PREGUNTAR A LA IA
+btnIA.addEventListener("click", async () => {
+    if (!productoActual) return;
+    respuestaIA.textContent = "🍰 Preparando una recomendación...";
+    const respuesta = await preguntarIA(
+        `Actúa como un asesor de una pastelería.
+        Producto: ${productoActual.nombre}
+        Descripción: ${productoActual.descripcion}
+        Precio: $${productoActual.precio}
+        Escribe una recomendación corta y amigable para un cliente.`
+    );
+
+    respuestaIA.innerHTML = respuesta.replace(/\n/g, "<br>");
+});
 
 // BUSCADOR
 function buscarProductos() {
@@ -208,15 +228,27 @@ function agregarAlCarrito(id) {
 }
 
 //DISMINUIR CANTIDAD DE PRODUCTOS EN EL CARRITO
-function disminuirCantidad(id){
+function disminuirCantidad(id) {
     const producto = carrito.find(p => p.id === id);
 
-    if(!producto) return;
+    if (!producto) return;
     producto.cantidad--;
 
-    if(producto.cantidad <= 0){
+    if (producto.cantidad <= 0) {
         carrito = carrito.filter(p => p.id !== id);
     }
+
+    actualizarContador();
+    mostrarCarrito();
+    guardarCarrito();
+
+}
+
+//ELIMINAR PRODUCTO DEL CARRITO
+function eliminarProducto(id) {
+    carrito = carrito.filter(
+        producto => producto.id !== id
+    );
 
     actualizarContador();
     mostrarCarrito();
@@ -277,36 +309,45 @@ function mostrarCarrito() {
 }
 
 //agregarEVENTOS CARRITO
-function agregarEventosCarrito(){
+function agregarEventosCarrito() {
     // BOTÓN +
-    document.querySelectorAll(".mas").forEach(boton=>{
-        boton.addEventListener("click",()=>{
+    document.querySelectorAll(".mas").forEach(boton => {
+        boton.addEventListener("click", () => {
             const id = Number(boton.dataset.id);
             agregarAlCarrito(id);
         });
     });
 
     // BOTÓN -
-    document.querySelectorAll(".menos").forEach(boton=>{
-        boton.addEventListener("click",()=>{
+    document.querySelectorAll(".menos").forEach(boton => {
+        boton.addEventListener("click", () => {
             const id = Number(boton.dataset.id);
             disminuirCantidad(id);
         });
 
     });
+
+    // BOTÓN ELIMINAR
+    document.querySelectorAll(".eliminar").forEach(boton => {
+        boton.addEventListener("click", () => {
+            const id = Number(boton.dataset.id);
+            eliminarProducto(id);
+        });
+    });
+
 }
 
 //GUARDAR CARRITO EN LOCALSTORAGE
-function guardarCarrito(){
+function guardarCarrito() {
     localStorage.setItem(
         "carrito",
         JSON.stringify(carrito)
     );
 }
 
-function cargarCarrito(){
+function cargarCarrito() {
     const datos = localStorage.getItem("carrito");
-    if(datos){
+    if (datos) {
         carrito = JSON.parse(datos);
         actualizarContador();
         mostrarCarrito();
@@ -322,3 +363,82 @@ iconoCarrito.addEventListener("click", () => {
 cerrarPanel.addEventListener("click", () => {
     panelCarrito.classList.remove("activo");
 });
+
+// PREGUNTAR A LA IA
+async function preguntarIA(mensaje) {
+    try {
+        const respuesta = await fetch(
+            "https://openrouter.ai/api/v1/chat/completions",
+            {
+                method: "POST",
+
+                headers: {
+                    "Authorization": `Bearer ${API_KEY}`,
+                    "HTTP-Referer": "http://localhost",
+                    "X-Title": "Captady Pasteleria",
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    model: "nvidia/nemotron-3-ultra-550b-a55b:free",
+                    messages: [
+                        {
+                            role: "system",
+                            content:
+                            `
+                            Eres el asistente virtual de Captady,
+                            una pastelería especializada en tortas
+                            y cupcakes.
+
+                            Responde de manera amable,
+                            breve y utiliza emojis relacionados
+                            con repostería.
+                            `
+                        },
+                        {
+                            role: "user",
+                            content: mensaje
+                        }
+                    ]
+                })
+            }
+        );
+
+        const datos = await respuesta.json();
+
+        console.log("Respuesta completa:", datos);
+
+        if (!respuesta.ok) {
+            console.log(
+                "Error completo:",
+                JSON.stringify(datos, null, 2)
+            );
+
+            alert(
+                "La IA está ocupada, intenta nuevamente."
+            );
+
+            return;
+
+        }
+
+        const texto = datos.choices[0].message.content;
+
+        console.log(
+            "OpenRouter respondió:"
+        );
+
+        console.log(texto);
+        return texto;
+
+    } catch(error) {
+        console.error(
+            "Error conectando con IA:",
+            error
+        );
+
+    }
+
+}
+
+

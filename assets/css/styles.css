@@ -245,8 +245,10 @@ main{
     padding:30px;
     border-radius:15px;
     width:90%;
-    max-width:400px;
+    max-width:500px;
     text-align:center;
+    max-height: 90vh;
+    overflow-y: auto;
 }
 
 .modal-content img{
@@ -395,8 +397,63 @@ main{
     font-size:.9rem;
 }
 
+.controles-carrito{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:10px;
+}
+
+.controles-carrito button{
+    width:30px;
+    height:30px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.mas,
+.menos{
+    background:var(--color-cafe);
+    color:white;
+}
+
+.mas:hover,
+.menos:hover{
+    background:#5A3D2B;
+}
+
+.eliminar{
+    background:#d9534f;
+    color:white;
+}
+
+.eliminar:hover{
+    background:#b52b27;
+}
+/* RESPUESTA DE LA IA */
+#respuesta-ia{
+    margin-top:25px;
+    padding:20px;
+    background:var(--color-beige);
+    border-radius:15px;
+    border-left:5px solid var(--color-cafe);
+    color:var(--color-negro);
+    text-align:left;
+    line-height:1.7;
+    font-size:.95rem;
+    max-height:250px;
+    overflow-y:auto;
+}
+
+#respuesta-ia:empty{
+    display:none;
+}
 
 /*oculto*/
 .oculto{
     display:none;
 }
+
