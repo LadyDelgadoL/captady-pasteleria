@@ -99,6 +99,8 @@ function agregarMensaje(texto,tipo){
 
     mensajesChat.scrollTop =
     mensajesChat.scrollHeight;
+
+    return div;
 }
 
 function agregarImagenProducto(div,texto){
@@ -180,7 +182,7 @@ function formatoMensaje(texto){
 }
 
 async function obtenerRespuestaIA(mensaje){
-    agregarMensaje(
+    const mensajeEscribiendo = agregarMensaje(
         "🍰 Escribiendo...",
         "ia"
     );
@@ -249,6 +251,7 @@ async function obtenerRespuestaIA(mensaje){
 
         console.log("Respuesta OpenRouter:", datos);
 
+        mensajeEscribiendo.remove();
         if(!respuesta.ok){
             console.error(
                 "Error de OpenRouter:",
@@ -262,6 +265,7 @@ async function obtenerRespuestaIA(mensaje){
             return;
         }
 
+        mensajeEscribiendo.remove();
         if(!datos.choices || datos.choices.length === 0){
             console.error(
                 "No llegó respuesta de la IA:",
@@ -278,6 +282,8 @@ async function obtenerRespuestaIA(mensaje){
         const textoIA =
         datos.choices[0].message.content;
 
+        mensajeEscribiendo.remove();
+
         agregarMensaje(
             textoIA,
             "ia"
@@ -288,6 +294,7 @@ async function obtenerRespuestaIA(mensaje){
             error
         );
 
+        mensajeEscribiendo.remove();
         agregarMensaje(
             "Ocurrió un error conectando con la IA 😢, escribe nuevamente tu petición.",
             "ia"
