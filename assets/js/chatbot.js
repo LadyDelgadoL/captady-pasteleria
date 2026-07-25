@@ -34,11 +34,13 @@ async function cargarProductosChatbot(){
 }
 
 // ABRIR CHAT
+function abrirChat(){
+    ventanaChat.style.display = "block";
+}
+
 botonChat.addEventListener(
     "click",
-    () => {
-        ventanaChat.style.display = "block";
-    }
+    abrirChat
 );
 
 // CERRAR CHAT
@@ -54,6 +56,20 @@ enviarChat.addEventListener(
     "click",
     enviarMensaje
 );
+
+function enviarMensajeAutomatico(texto){
+    agregarMensaje(
+        texto,
+        "usuario"
+    );
+
+    historialConversacion.push({
+        role:"user",
+        content:texto
+    });
+
+    obtenerRespuestaIA();
+}
 
 // ENVIAR CON ENTER
 entradaChat.addEventListener(
@@ -333,7 +349,7 @@ async function obtenerRespuestaIA(){
             );
 
             agregarMensaje(
-                "Lo siento, la IA está ocupada en este momento 😢. Intenta nuevamente.",
+                "😢 Nuestro asistente está tomando un pequeño descanso. Intenta nuevamente en unos minutos 🍰✨",
                 "ia"
             );
             return;
