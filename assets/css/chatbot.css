@@ -96,7 +96,6 @@
     line-height:1.5;
 }
 
-
 .usuario{
     background:var(--color-cafe);
     color:white;
@@ -116,4 +115,31 @@
     border-radius:15px;
     margin:10px 0;
     display:block;
+}
+
+.btn-chat-carrito{
+    display:block;
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:var(--color-cafe);
+    color:white;
+    font-family:"Poppins",sans-serif;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-chat-carrito:hover{
+    background:#5A3D2B;
+
+}
+
+.btn-chat-carrito:disabled{
+    background:#999;
+    cursor:default;
+
 }

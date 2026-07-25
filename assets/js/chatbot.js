@@ -1,3 +1,4 @@
+let historialConversacion = [];
 let productosChatbot = [];
 
 const botonChat = document.getElementById("boton-chat");
@@ -75,10 +76,16 @@ function enviarMensaje(){
         texto,
         "usuario"
     );
+    // Guardar mensaje del usuario
+    historialConversacion.push({
+        role:"user",
+        content:texto
+    });
+
     entradaChat.value="";
 
     // RESPUESTA IA
-    obtenerRespuestaIA(texto);
+    obtenerRespuestaIA();
 }
 
 function agregarMensaje(texto,tipo){
@@ -161,6 +168,17 @@ function agregarImagenProducto(div,texto){
         );
 
         div.appendChild(img);
+
+        // BOTÓN AGREGAR AL CARRITO
+        const btn = document.createElement("button");
+        btn.textContent = "🛒 Agregar al carrito";
+        btn.classList.add("btn-chat-carrito");
+        btn.addEventListener("click", () => {
+            agregarAlCarrito(producto.id);
+            btn.textContent = "✅ Agregado";
+            btn.disabled = true;
+        });
+        div.appendChild(btn);
     }
 }
 
@@ -181,7 +199,7 @@ function formatoMensaje(texto){
         .replace(/^\* (.*$)/gm, "• $1");
 }
 
-async function obtenerRespuestaIA(mensaje){
+async function obtenerRespuestaIA(){
     const mensajeEscribiendo = agregarMensaje(
         "🍰 Escribiendo...",
         "ia"
@@ -238,10 +256,7 @@ async function obtenerRespuestaIA(mensaje){
                             `
                         },
 
-                        {
-                            role:"user",
-                            content:mensaje
-                        }
+                        ...historialConversacion
                     ]
                 })
             }
@@ -288,6 +303,13 @@ async function obtenerRespuestaIA(mensaje){
             textoIA,
             "ia"
         );
+
+        // Guardar respuesta de la IA
+        historialConversacion.push({
+            role:"assistant",
+            content:textoIA
+        });
+
     }catch(error){
         console.error(
             "Error de conexión:",
