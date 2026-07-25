@@ -110,6 +110,53 @@ function agregarMensaje(texto,tipo){
     return div;
 }
 
+function agregarBotonesAccion(){
+    const contenedor = document.createElement("div");
+    contenedor.classList.add("acciones-chat");
+
+    // Botón seguir comprando
+    const btnSeguir = document.createElement("button");
+
+    btnSeguir.textContent = "🛍️ Seguir comprando";
+
+    btnSeguir.classList.add("btn-chat");
+
+    btnSeguir.addEventListener("click",()=>{
+        agregarMensaje(
+            "😊 ¡Perfecto! Sigue explorando nuestro catálogo. Estoy aquí si necesitas una recomendación 🍰",
+            "ia"
+        );
+
+        contenedor.remove();
+    });
+
+    // Botón finalizar
+    const btnFinalizar = document.createElement("button");
+    btnFinalizar.textContent = "💳 Finalizar pedido";
+    btnFinalizar.classList.add("btn-chat");
+
+    btnFinalizar.addEventListener("click",()=>{
+        agregarMensaje(
+            "🎉 ¡Excelente! Revisa tu carrito y pulsa 'Finalizar pedido' para completar tu compra. ¡Gracias por elegir Captady! 🍰",
+            "ia"
+        );
+
+        panelCarrito.classList.add("activo");
+        contenedor.remove();
+
+    });
+
+    contenedor.appendChild(btnSeguir);
+
+    contenedor.appendChild(btnFinalizar);
+
+    mensajesChat.appendChild(contenedor);
+
+    mensajesChat.scrollTop =
+    mensajesChat.scrollHeight;
+
+}
+
 function agregarImagenProducto(div,texto){
     console.log(
         "Texto recibido para imagen:",
@@ -173,11 +220,21 @@ function agregarImagenProducto(div,texto){
         const btn = document.createElement("button");
         btn.textContent = "🛒 Agregar al carrito";
         btn.classList.add("btn-chat-carrito");
+
         btn.addEventListener("click", () => {
             agregarAlCarrito(producto.id);
             btn.textContent = "✅ Agregado";
             btn.disabled = true;
+
+            agregarMensaje(
+                `✅ ¡${producto.nombre} se agregó a tu carrito!
+                ¿Quieres seguir viendo más productos o finalizar tu pedido? 😊`,
+                "ia"
+            );
+
+            agregarBotonesAccion();
         });
+
         div.appendChild(btn);
     }
 }
@@ -241,11 +298,13 @@ async function obtenerRespuestaIA(){
                             que aparezcan en el catálogo enviado.
                             No inventes productos,
                             precios ni sabores.
-                            - No escribas imágenes.
+                            - No escribas rutas de imágenes.
                             - No uses Markdown de imágenes.
-                            - Cuando menciones un producto,
-                            escribe exactamente su nombre.
-                            -Usa siempre el símbolo "$" para los precios. Nunca uses €, S/ ni otra moneda.
+                            - Nunca escribas "Imagen:" o "Imagen de referencia".
+                            - Nunca escribas archivos como assets/images/... o .jpg.
+                            - El sistema mostrará automáticamente las imágenes del producto.
+                            - Cuando menciones un producto, escribe exactamente su nombre.
+                            - Usa siempre el símbolo "$" para los precios. Nunca uses €, S/ ni otra moneda.
 
                             Catálogo disponible:
 
