@@ -7,6 +7,9 @@ const modalPrecio = document.getElementById("modal-precio");
 const modalImagen = document.getElementById("modal-imagen");
 const cerrarModal = document.getElementById("cerrar-modal");
 const btnIA = document.getElementById("btn-ia");
+const modalPedido = document.getElementById("modal-pedido");
+const cerrarPedido = document.getElementById("cerrar-pedido");
+const enviarPedido = document.getElementById("enviar-pedido");
 
 // VARIABLES
 const contenedor = document.getElementById("contenedor-productos");
@@ -19,6 +22,11 @@ const iconoCarrito = document.querySelector(".carrito-icono");
 const listaCarrito = document.getElementById("lista-carrito");
 const totalCarrito = document.getElementById("total-carrito");
 const btnFinalizar = document.getElementById("btn-finalizar");
+const clienteNombre = document.getElementById("cliente-nombre");
+const clienteTelefono = document.getElementById("cliente-telefono");
+const fechaEvento = document.getElementById("fecha-evento");
+const tipoEvento = document.getElementById("tipo-evento");
+const detallesPedido = document.getElementById("detalles-pedido");
 
 let productos = [];
 let carrito = [];
@@ -354,7 +362,7 @@ cerrarPanel.addEventListener("click", () => {
     panelCarrito.classList.remove("activo");
 });
 
-// FINALIZAR PEDIDO POR WHATSAPP
+/* FINALIZAR PEDIDO POR WHATSAPP
 btnFinalizar.addEventListener("click", () => {
     if(carrito.length === 0){
         alert("Tu carrito está vacío");
@@ -390,7 +398,7 @@ btnFinalizar.addEventListener("click", () => {
 
     window.open(url, "_blank");
 
-});
+});*/
 
 function calcularTotal(){
     let total = 0;
@@ -401,3 +409,99 @@ function calcularTotal(){
     return total;
 }
 
+document.addEventListener(
+    "click",
+    (e)=>{
+
+        if(e.target.id === "btn-finalizar"){
+
+            if(carrito.length === 0){
+                alert("Tu carrito está vacío");
+                return;
+            }
+
+            modalPedido.classList.remove("oculto");
+
+        }
+
+    }
+);
+
+cerrarPedido.addEventListener(
+    "click",
+    ()=>{
+        modalPedido.classList.add("oculto");
+    }
+);
+
+enviarPedido.addEventListener(
+    "click",
+    ()=>{
+
+        const nombre = clienteNombre.value.trim();
+        const telefono = clienteTelefono.value.trim();
+
+
+        if(nombre === "" || telefono === ""){
+            alert(
+                "Por favor completa tu nombre y teléfono"
+            );
+            return;
+        }
+
+
+        let mensaje = 
+        "Hola Captady\n\n" +
+        "Quiero realizar este pedido:\n\n";
+
+
+        carrito.forEach(producto=>{
+
+            mensaje +=
+            `${producto.nombre}\n` +
+            `Cantidad: ${producto.cantidad}\n` +
+            `Precio: $${producto.precio}\n\n`;
+
+        });
+
+
+        mensaje +=
+        `Total: $${calcularTotal()}\n\n` +
+        "Datos del cliente:\n" +
+        `Nombre: ${nombre}\n` +
+        `Teléfono: ${telefono}\n` +
+        `Fecha del evento: ${fechaEvento.value}\n` +
+        `Tipo de evento: ${tipoEvento.value}\n` +
+        `Detalles: ${detallesPedido.value || "Ninguno"}\n\n` +
+        "Gracias.";
+
+
+        const numeroWhatsApp = "593988300947";
+
+
+        const url =
+        `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensaje)}`;
+
+
+        window.open(
+            url,
+            "_blank"
+        );
+
+        //lIMPIAR CARRITO Y FORMULARIO
+        carrito = [];
+
+        guardarCarrito();
+        actualizarContador();
+        mostrarCarrito();
+
+        clienteNombre.value = "";
+        clienteTelefono.value = "";
+        fechaEvento.value = "";
+        tipoEvento.value = "Cumpleaños";
+        detallesPedido.value = "";
+
+        modalPedido.classList.add("oculto");
+
+    }
+);

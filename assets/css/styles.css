@@ -452,6 +452,55 @@ main{
     display:none;
 }
 
+/* MODAL PEDIDO */
+
+#modal-pedido .modal-content {
+    max-width: 450px;
+}
+
+
+#modal-pedido label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+
+#modal-pedido input,
+#modal-pedido select,
+#modal-pedido textarea {
+
+    width: 100%;
+    padding: 10px;
+
+    border-radius: 8px;
+    border: 1px solid #ccc;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+
+    box-sizing: border-box;
+}
+
+
+#modal-pedido textarea {
+
+    height: 100px;
+    resize: none;
+
+}
+
+
+#modal-pedido input:focus,
+#modal-pedido select:focus,
+#modal-pedido textarea:focus {
+
+    outline: none;
+    border-color: #6F4E37;
+
+}
+
 /*oculto*/
 .oculto{
     display:none;

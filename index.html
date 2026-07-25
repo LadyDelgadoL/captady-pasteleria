@@ -100,6 +100,86 @@
         </div>
     </div>
 
+    <!-- MODAL PEDIDO -->
+    <div id="modal-pedido" class="modal oculto">
+
+        <div class="modal-content">
+
+            <button id="cerrar-pedido">
+                ✕
+            </button>
+
+            <h2>Completa tu pedido</h2>
+
+            <label>
+                Nombre:
+            </label>
+
+            <input 
+                type="text" 
+                id="cliente-nombre"
+                placeholder="Tu nombre">
+
+
+            <label>
+                Teléfono:
+            </label>
+
+            <input 
+                type="tel" 
+                id="cliente-telefono"
+                placeholder="0999999999">
+
+
+            <label>
+                Fecha del evento:
+            </label>
+
+            <input 
+                type="date" 
+                id="fecha-evento">
+
+
+            <label>
+                Tipo de evento:
+            </label>
+
+            <select id="tipo-evento">
+
+                <option>
+                    Cumpleaños
+                </option>
+
+                <option>
+                    Boda
+                </option>
+
+                <option>
+                    Otro
+                </option>
+
+            </select>
+
+
+            <label>
+                Detalles adicionales:
+            </label>
+
+            <textarea 
+                id="detalles-pedido"
+                placeholder="Sabores, decoración, colores...">
+            </textarea>
+
+
+            <button 
+                class="btn"
+                id="enviar-pedido">
+                Enviar pedido por WhatsApp
+            </button>
+
+        </div>
+
+    </div>
     <div id="panel-carrito" class="panel-carrito">
         <div class="panel-header">
             <h2>Tu carrito</h2>
