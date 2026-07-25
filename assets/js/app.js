@@ -18,6 +18,7 @@ const cerrarPanel = document.getElementById("cerrar-panel");
 const iconoCarrito = document.querySelector(".carrito-icono");
 const listaCarrito = document.getElementById("lista-carrito");
 const totalCarrito = document.getElementById("total-carrito");
+const btnFinalizar = document.getElementById("btn-finalizar");
 
 let productos = [];
 let carrito = [];
@@ -353,6 +354,50 @@ cerrarPanel.addEventListener("click", () => {
     panelCarrito.classList.remove("activo");
 });
 
+// FINALIZAR PEDIDO POR WHATSAPP
+btnFinalizar.addEventListener("click", () => {
+    if(carrito.length === 0){
+        alert("Tu carrito está vacío");
+        return;
+    }
 
+    let mensaje = 
+    "Hola Captady\n\n" +
+    "Quiero realizar este pedido:\n\n";
 
+    carrito.forEach(producto => {
+        mensaje += 
+        `${producto.nombre}\n` +
+        `Cantidad: ${producto.cantidad}\n` +
+        `Precio: $${producto.precio}\n\n`;
+
+    });
+
+    mensaje += 
+    `Total: $${calcularTotal()}\n\n` +
+    "Gracias.";
+
+    const numeroWhatsApp = "593988300947";
+    const parametros = new URLSearchParams();
+
+    parametros.append(
+        "text",
+        mensaje
+    );
+
+    const url =
+    `https://wa.me/${numeroWhatsApp}?${parametros.toString()}`;
+
+    window.open(url, "_blank");
+
+});
+
+function calcularTotal(){
+    let total = 0;
+    carrito.forEach(producto => {
+        total += producto.precio * producto.cantidad;
+    });
+
+    return total;
+}
 
