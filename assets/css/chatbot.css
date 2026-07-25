@@ -1,0 +1,119 @@
+/* BOTÓN FLOTANTE CHATBOT */
+#boton-chat{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    width:60px;
+    height:60px;
+    border:none;
+    border-radius:50%;
+    background:var(--color-cafe);
+    color:white;
+    font-size:28px;
+    cursor:pointer;
+    box-shadow:0 5px 20px rgba(0,0,0,.2);
+    z-index:3000;
+}
+
+
+/* VENTANA DEL CHAT */
+#ventana-chat{
+    position:fixed;
+    bottom:100px;
+    right:25px;
+    width:350px;
+    max-width:90%;
+    background:white;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    overflow:hidden;
+    z-index:3000;
+    display:none;
+}
+
+
+/* CABECERA */
+.chat-header{
+    background:var(--color-cafe);
+    color:white;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+
+.chat-header h3{
+    margin:0;
+}
+
+
+#cerrar-chat{
+    cursor:pointer;
+    font-size:25px;
+}
+
+
+
+/* MENSAJES */
+#mensajes-chat{
+    height:300px;
+    padding:15px;
+    overflow-y:auto;
+    background:var(--color-beige);
+}
+
+/* INPUT */
+.chat-input{
+    display:flex;
+    padding:15px;
+    gap:10px;
+}
+
+
+#entrada-chat{
+    flex:1;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ddd;
+}
+
+#enviar-chat{
+    background:var(--color-cafe);
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* MENSAJES */
+.mensaje{
+    margin-bottom:10px;
+    padding:10px 15px;
+    border-radius:15px;
+    max-width:80%;
+    line-height:1.5;
+}
+
+
+.usuario{
+    background:var(--color-cafe);
+    color:white;
+    margin-left:auto;
+}
+
+.ia{
+    background:white;
+    color:var(--color-negro);
+}
+
+/* IMÁGENES DEL CHAT */
+.imagen-chat{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:15px;
+    margin:10px 0;
+    display:block;
+}

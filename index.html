@@ -8,6 +8,7 @@
     <title>CAPTADY</title>
 
     <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/chatbot.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -124,12 +125,41 @@
         </div>
     </div>
 
+    <!-- CHATBOT -->
+    <button id="boton-chat">
+        🍰
+    </button>
+
+    <div id="ventana-chat">
+        <div class="chat-header">
+            <h3> Captady IA 🍰 </h3>
+            <span id="cerrar-chat">
+                ✕
+            </span>
+        </div>
+
+        <div id="mensajes-chat">
+            <div class="mensaje ia">
+                ¡Hola! 😊 Soy el asistente de Captady.
+                ¿En qué puedo ayudarte?
+            </div>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="entrada-chat" placeholder="Escribe tu mensaje...">
+            <button id="enviar-chat">
+                Enviar
+            </button>
+        </div>
+    </div>
+
     <footer>
 
     </footer>
 
     <script src="assets/js/config.js"></script>
     <script src="assets/js/app.js"></script>
+    <script src="assets/js/chatbot.js"></script>
 </body>
 
 

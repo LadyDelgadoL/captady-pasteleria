@@ -1,0 +1,297 @@
+let productosChatbot = [];
+
+const botonChat = document.getElementById("boton-chat");
+const ventanaChat = document.getElementById("ventana-chat");
+const cerrarChat = document.getElementById("cerrar-chat");
+
+const entradaChat = document.getElementById("entrada-chat");
+const enviarChat = document.getElementById("enviar-chat");
+const mensajesChat = document.getElementById("mensajes-chat");
+
+cargarProductosChatbot();
+
+async function cargarProductosChatbot(){
+    try{
+        const respuesta = await fetch(
+            "data/productos.json"
+        );
+
+        productosChatbot = await respuesta.json();
+
+        console.log(
+            "Productos cargados para IA:",
+            productosChatbot
+        );
+    }catch(error){
+
+        console.error(
+            "Error cargando productos:",
+            error
+        );
+    }
+
+}
+
+// ABRIR CHAT
+botonChat.addEventListener(
+    "click",
+    () => {
+        ventanaChat.style.display = "block";
+    }
+);
+
+// CERRAR CHAT
+cerrarChat.addEventListener(
+    "click",
+    () => {
+        ventanaChat.style.display = "none";
+    }
+);
+
+// ENVIAR MENSAJE
+enviarChat.addEventListener(
+    "click",
+    enviarMensaje
+);
+
+// ENVIAR CON ENTER
+entradaChat.addEventListener(
+    "keypress",
+    (e)=>{
+        if(e.key === "Enter"){
+            enviarMensaje();
+        }
+    }
+);
+
+function enviarMensaje(){
+    const texto = entradaChat.value.trim();
+
+    if(texto === ""){
+        return;
+    }
+
+    agregarMensaje(
+        texto,
+        "usuario"
+    );
+    entradaChat.value="";
+
+    // RESPUESTA IA
+    obtenerRespuestaIA(texto);
+}
+
+function agregarMensaje(texto,tipo){
+    const div = document.createElement("div");
+
+    div.classList.add(
+        "mensaje",
+        tipo
+    );
+
+    div.innerHTML = formatoMensaje(texto);
+
+    if(tipo === "ia" && texto !== "🍰 Escribiendo..."){
+        agregarImagenProducto(div,texto);
+    }
+
+    mensajesChat.appendChild(div);
+
+    mensajesChat.scrollTop =
+    mensajesChat.scrollHeight;
+}
+
+function agregarImagenProducto(div,texto){
+    console.log(
+        "Texto recibido para imagen:",
+        texto
+    );
+
+    const textoLimpio = texto
+        .replace(/\*/g, "")
+        .replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+
+    let productosEncontrados = [];
+
+    productosChatbot.forEach(producto => {
+        const nombreProducto =
+        producto.nombre.toLowerCase();
+
+        if(textoLimpio.includes(nombreProducto)){
+            productosEncontrados.push(producto);
+        }
+
+    });
+
+    console.log(
+        "Productos detectados:",
+        productosEncontrados
+    );
+
+    // Si menciona más de un producto,
+    // asumimos que es catálogo
+    if(productosEncontrados.length > 1){
+        console.log(
+            "Es una lista de productos, no mostrar imagen"
+        );
+        return;
+    }
+
+    // Si encontró exactamente uno,
+    // muestra su imagen
+    if(productosEncontrados.length === 1){
+        const producto =
+        productosEncontrados[0];
+
+        console.log(
+            "Producto recomendado:",
+            producto.nombre
+        );
+
+        const img = document.createElement("img");
+
+        img.src = producto.imagen;
+        img.alt = producto.nombre;
+        img.classList.add(
+            "imagen-chat"
+        );
+
+        div.appendChild(img);
+    }
+}
+
+function formatoMensaje(texto){
+    return texto
+        // Imágenes Markdown ![texto](ruta)
+        .replace(
+            /!\[(.*?)\]\((.*?)\)/g,
+            '<img src="$2" alt="$1" class="imagen-chat">'
+        )
+        // negritas **texto**
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        // títulos ### texto
+        .replace(/^### (.*$)/gm, "<h4>$1</h4>")
+        // saltos de línea
+        .replace(/\n/g, "<br>")
+        //listas
+        .replace(/^\* (.*$)/gm, "• $1");
+}
+
+async function obtenerRespuestaIA(mensaje){
+    agregarMensaje(
+        "🍰 Escribiendo...",
+        "ia"
+    );
+
+    try{
+        const respuesta = await fetch(
+            "https://openrouter.ai/api/v1/chat/completions",
+            {
+                method:"POST",
+
+                headers:{
+                    "Authorization": `Bearer ${API_KEY}`,
+                    "HTTP-Referer":"http://localhost",
+                    "X-Title":"Captady Pasteleria",
+                    "Content-Type":"application/json"
+                },
+
+                body:JSON.stringify({
+
+                    model:
+                    "nvidia/nemotron-3-ultra-550b-a55b:free",
+
+                    messages:[
+
+                        {
+                            role:"system",
+
+                            content:
+                            `
+                            Eres el asistente virtual de Captady,
+                            una pastelería especializada en tortas y cupcakes.
+
+                            Tu función es ayudar a los clientes
+                            a elegir productos.
+
+                            IMPORTANTE:
+                            Solo puedes recomendar productos
+                            que aparezcan en el catálogo enviado.
+                            No inventes productos,
+                            precios ni sabores.
+                            - No escribas imágenes.
+                            - No uses Markdown de imágenes.
+                            - Cuando menciones un producto,
+                            escribe exactamente su nombre.
+                            -Usa siempre el símbolo "$" para los precios. Nunca uses €, S/ ni otra moneda.
+
+                            Catálogo disponible:
+
+                            ${JSON.stringify(productosChatbot)}
+
+                            Responde de manera amable,
+                            cercana y usando emojis.
+                            `
+                        },
+
+                        {
+                            role:"user",
+                            content:mensaje
+                        }
+                    ]
+                })
+            }
+        );
+
+        const datos = await respuesta.json();
+
+        console.log("Respuesta OpenRouter:", datos);
+
+        if(!respuesta.ok){
+            console.error(
+                "Error de OpenRouter:",
+                datos
+            );
+
+            agregarMensaje(
+                "Lo siento, la IA está ocupada en este momento 😢. Intenta nuevamente.",
+                "ia"
+            );
+            return;
+        }
+
+        if(!datos.choices || datos.choices.length === 0){
+            console.error(
+                "No llegó respuesta de la IA:",
+                datos
+            );
+
+            agregarMensaje(
+                "No pude obtener una respuesta 😢. Intenta nuevamente.",
+                "ia"
+            );
+            return;
+        }
+
+        const textoIA =
+        datos.choices[0].message.content;
+
+        agregarMensaje(
+            textoIA,
+            "ia"
+        );
+    }catch(error){
+        console.error(
+            "Error de conexión:",
+            error
+        );
+
+        agregarMensaje(
+            "Ocurrió un error conectando con la IA 😢, escribe nuevamente tu petición.",
+            "ia"
+        );
+    }
+
+}
