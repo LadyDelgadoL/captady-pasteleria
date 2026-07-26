@@ -78,6 +78,7 @@ main{
 .hero-image img{
     width: 100%;
     max-width: 500px;
+    max-height: 500px;
     border-radius: 20px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.15);
 }

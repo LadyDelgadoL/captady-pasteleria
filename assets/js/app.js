@@ -174,7 +174,7 @@ btnIA.addEventListener("click",()=>{
     if(!productoActual) return;
     abrirChat();
     enviarMensajeAutomatico(
-        `Cuéntame sobre la ${productoActual.nombre}`
+        `Cuéntame sobre el/la ${productoActual.nombre}`
     );
 
     modal.classList.add("oculto");
@@ -475,8 +475,8 @@ enviarPedido.addEventListener(
         `Detalles: ${detallesPedido.value || "Ninguno"}\n\n` +
         "Gracias.";
 
-
-        const numeroWhatsApp = "593988300947";
+        // Reemplazar por el número de WhatsApp del negocio
+        const numeroWhatsApp = "593XXXXXXXXX";
 
 
         const url =
