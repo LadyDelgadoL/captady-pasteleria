@@ -502,6 +502,52 @@ main{
 
 }
 
+/* =========================
+   CONTACTO
+========================= */
+
+.contacto{
+    background: var(--color-beige);
+    text-align: center;
+    padding: 80px 10%;
+}
+
+.contacto h2{
+    font-size: 2rem;
+    color: var(--color-cafe);
+    margin-bottom: 20px;
+}
+
+.contacto p{
+    max-width: 650px;
+    margin: 0 auto 30px;
+    color: #555;
+    line-height: 1.7;
+}
+
+.contacto .btn{
+    display: inline-block;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    background: var(--color-cafe);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+footer p{
+    margin: 8px 0;
+}
+
+footer strong{
+    color: var(--color-beige);
+}
+
 /*oculto*/
 .oculto{
     display:none;

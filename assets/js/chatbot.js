@@ -399,3 +399,14 @@ async function obtenerRespuestaIA(){
     }
 
 }
+
+const abrirChatMenu =
+document.getElementById("abrir-chat-menu");
+
+abrirChatMenu.addEventListener(
+    "click",
+    (e)=>{
+        e.preventDefault();
+        abrirChat();
+    }
+);

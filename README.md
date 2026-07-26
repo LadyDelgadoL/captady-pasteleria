@@ -1,6 +1,6 @@
 # 🍰 Captady
 
-Aplicación web desarrollada como proyecto académico que simula una pastelería virtual especializada en tortas y cupcakes.
+Aplicación web desarrollada como proyecto de portafolio que simula una pastelería virtual especializada en tortas y cupcakes.
 
 Captady permite explorar un catálogo de productos, interactuar con un asistente virtual basado en Inteligencia Artificial, agregar productos al carrito de compras y generar pedidos mediante WhatsApp.
 
@@ -97,7 +97,71 @@ git clone URL_DEL_REPOSITORIO
 
 2. Abrir el proyecto en Visual Studio Code.
 
-3. Ejecutar con Live Server.
+3. Abrir `index.html` utilizando la extensión **Live Server** de Visual Studio Code.
+
+---
+
+## ⚙️ Configuración
+
+Para utilizar todas las funcionalidades del proyecto es necesario realizar dos configuraciones:
+
+### 1. Configurar la API Key de OpenRouter
+
+El chatbot utiliza la API de OpenRouter para generar respuestas mediante Inteligencia Artificial.
+
+En el archivo:
+
+```text
+assets/js/config.js
+```
+
+reemplaza:
+
+```javascript
+const API_KEY = "";
+```
+
+por tu propia clave:
+
+```javascript
+const API_KEY = "TU_API_KEY_DE_OPENROUTER";
+```
+
+Puedes obtener una API Key gratuita creando una cuenta en OpenRouter.
+
+---
+
+### 2. Configurar el número de WhatsApp
+
+Para que el botón **Finalizar pedido** y la sección **Contacto** funcionen correctamente, reemplaza el número de ejemplo por el número del negocio.
+
+**En `assets/js/app.js`:**
+
+```javascript
+const numeroWhatsApp = "593xxxxxxxxx";
+```
+
+**Y en `index.html`:**
+
+```html
+<a
+    href="https://wa.me/593xxxxxxxxx"
+    target="_blank"
+    class="btn"
+>
+    Contactar por WhatsApp
+</a>
+```
+
+Reemplaza `593xxxxxxxxx` por el número del negocio en formato internacional (sin el signo `+`).
+
+**Ejemplo para Ecuador:**
+
+```text
+593987654321
+```
+
+> **Nota:** Por motivos de seguridad, este repositorio utiliza una API Key vacía y un número de WhatsApp de ejemplo. Antes de utilizar el proyecto, recuerda configurar ambos valores.
 
 ---
 
